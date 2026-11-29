@@ -27,8 +27,9 @@ figures added to the app should be sourced and clearly explained.
 
 Expo Router uses the files in `src/app` as screens. The root stack contains a
 tab group; each tab has its own route file. Pickup prepares a local demo
-request and sample schedule; neither is sent or saved. Recycle contains the
-sorting guide, and Profile remains a placeholder.
+request and sample schedule, then shows a status timeline; the request is not
+sent or saved. Recycle contains the sorting guide, and Profile remains a
+placeholder.
 
 ## Sorting guide source
 

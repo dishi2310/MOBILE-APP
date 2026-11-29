@@ -3,6 +3,7 @@ import {
   PickupSchedule,
   type PickupScheduleSelection,
 } from '@/components/PickupSchedule';
+import { PickupStatusTimeline } from '@/components/PickupStatusTimeline';
 import {
   Pressable,
   ScrollView,
@@ -78,6 +79,7 @@ export default function PickupScreen() {
   const [error, setError] = useState('');
   const [draftRequest, setDraftRequest] = useState<PickupRequestDraft | null>(null);
   const [request, setRequest] = useState<PickupRequest | null>(null);
+  const [showTracking, setShowTracking] = useState(false);
 
   function prepareRequest() {
     const selectedOption = wasteOptions.find(
@@ -113,6 +115,7 @@ export default function PickupScreen() {
     setError('');
     setDraftRequest(null);
     setRequest(null);
+    setShowTracking(false);
   }
 
   return (
@@ -126,6 +129,15 @@ export default function PickupScreen() {
           <Text style={styles.eyebrow}>PICKUP REQUEST</Text>
         )}
         {request ? (
+          showTracking ? (
+            <PickupStatusTimeline
+              wasteLabel={request.wasteLabel}
+              bagCount={request.bagCount}
+              pickupDay={request.pickupDay}
+              timeSlot={request.timeSlot}
+              onBack={() => setShowTracking(false)}
+            />
+          ) : (
           <View style={styles.confirmation}>
             <View style={styles.confirmationMark} accessibilityElementsHidden>
               <Text style={styles.confirmationMarkText}>✓</Text>
@@ -177,6 +189,17 @@ export default function PickupScreen() {
             </View>
 
             <Pressable
+              onPress={() => setShowTracking(true)}
+              style={styles.primaryButton}
+              accessibilityRole="button"
+            >
+              <Text style={styles.primaryButtonText}>Track demo request</Text>
+              <Text style={styles.primaryButtonArrow} accessibilityElementsHidden>
+                →
+              </Text>
+            </Pressable>
+
+            <Pressable
               onPress={resetForm}
               style={styles.secondaryButton}
               accessibilityRole="button"
@@ -184,6 +207,7 @@ export default function PickupScreen() {
               <Text style={styles.secondaryButtonText}>Create another request</Text>
             </Pressable>
           </View>
+          )
         ) : draftRequest ? (
           <PickupSchedule
             wasteLabel={draftRequest.wasteLabel}
