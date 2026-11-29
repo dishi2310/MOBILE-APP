@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, Pressable, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Link } from 'expo-router';
 
 type StreamKey = 'wet' | 'dry' | 'sanitary' | 'special';
 type FilterKey = 'all' | StreamKey;
@@ -126,6 +127,17 @@ export default function RecycleScreen() {
             container or handover route.
           </Text>
         </View>
+
+        <Link href="/centers" asChild>
+          <Pressable style={styles.directoryButton} accessibilityRole="button">
+            <View style={styles.directoryMark}><Text style={styles.directoryMarkText}>↗</Text></View>
+            <View style={styles.directoryCopy}>
+              <Text style={styles.directoryTitle}>Find recycling options in Pune</Text>
+              <Text style={styles.directorySubtitle}>Browse verified e-waste processors</Text>
+            </View>
+            <Text style={styles.directoryArrow}>›</Text>
+          </Pressable>
+        </Link>
 
         <ScrollView
           horizontal
@@ -260,6 +272,23 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     marginTop: 5,
   },
+  directoryButton: {
+    backgroundColor: '#FFFFFF',
+    borderColor: '#DCE7DB',
+    borderWidth: 1,
+    borderRadius: 17,
+    padding: 14,
+    marginTop: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  directoryMark: { width: 38, height: 38, borderRadius: 12, backgroundColor: '#E7EFE4', alignItems: 'center', justifyContent: 'center' },
+  directoryMarkText: { color: '#1F6B4B', fontSize: 18, fontWeight: '800' },
+  directoryCopy: { flex: 1 },
+  directoryTitle: { color: '#173B2B', fontSize: 13, fontWeight: '800' },
+  directorySubtitle: { color: '#53665A', fontSize: 11, marginTop: 3 },
+  directoryArrow: { color: '#1F6B4B', fontSize: 23 },
   filterScroll: {
     marginTop: 20,
     marginHorizontal: -22,

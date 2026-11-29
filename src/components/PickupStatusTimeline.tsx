@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Link } from 'expo-router';
 
 type PickupStatusTimelineProps = {
   wasteLabel: string;
@@ -151,6 +152,13 @@ export function PickupStatusTimeline({
           updates are not available yet.
         </Text>
       </View>
+
+      <Link href="/history" asChild>
+        <Pressable style={styles.historyButton} accessibilityRole="button">
+          <Text style={styles.historyButtonText}>View collection history</Text>
+          <Text style={styles.historyArrow}>›</Text>
+        </Pressable>
+      </Link>
 
       <Pressable
         onPress={onBack}
@@ -367,6 +375,20 @@ const styles = StyleSheet.create({
     lineHeight: 17,
     marginTop: 4,
   },
+  historyButton: {
+    backgroundColor: colors.white,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 15,
+    marginTop: 14,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  historyButtonText: { color: colors.green, fontSize: 13, fontWeight: '800' },
+  historyArrow: { color: colors.green, fontSize: 22, lineHeight: 22 },
   backButton: {
     alignItems: 'center',
     justifyContent: 'center',

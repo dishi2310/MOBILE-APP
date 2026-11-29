@@ -28,8 +28,18 @@ figures added to the app should be sourced and clearly explained.
 Expo Router uses the files in `src/app` as screens. The root stack contains a
 tab group; each tab has its own route file. Pickup prepares a local demo
 request and sample schedule, then shows a status timeline; the request is not
-sent or saved. Recycle contains the sorting guide, and Profile remains a
-placeholder.
+sent or saved. Collection history uses clearly labeled sample entries. Recycle
+contains the sorting guide and a Pune e-waste directory. Its facility entries
+come from MPCB's March 2024 list; they are processors, not confirmed public
+drop-off points, so users should contact each facility before visiting. Profile
+remains a placeholder.
+
+## Directory source
+
+The Pune e-waste entries are transcribed from the Maharashtra Pollution Control
+Board's [authorized e-waste facility page](https://www.mpcb.gov.in/en/waste-management/electronic-waste)
+and its linked March 2024 list. Confirm registration and household drop-off
+availability directly with a facility before arranging a handover.
 
 ## Sorting guide source
 
@@ -61,8 +71,8 @@ Each numbered item is intended to be added as a separate reviewable change.
 5. Submit a waste pickup request
 6. Pickup scheduling
 7. Request status tracking
-8. Collection history
-9. Recycling center directory
+8. Collection history (sample entries)
+9. Recycling center directory (Pune e-waste processors)
 10. Report a full bin or illegal dumping
 11. Recycling activity points
 12. Rewards screen
