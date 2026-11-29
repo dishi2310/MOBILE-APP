@@ -1,0 +1,69 @@
+# WasteWise
+
+WasteWise is a community-focused mobile app concept for improving local solid
+waste collection, recycling, and responsible conversion of waste into useful
+products. It is based on the project statement about building net-zero waste
+communities and tracking waste from generation through collection and recycling.
+
+## Project overview
+
+The app is intended to help residents understand how to sort waste, request and
+track collections, find local recycling options, and see the community impact
+of taking part. The project can later include information about waste-to-energy
+and landfill gas as renewable energy pathways. Any operational or environmental
+figures added to the app should be sourced and clearly explained.
+
+## Part 1: app setup
+
+- **App name:** WasteWise
+- **Platforms:** Android and iOS
+- **Technology:** React Native with Expo and TypeScript
+- **Entry point:** `App.tsx`
+- **App configuration:** `app.json`
+- **First screen:** A lightweight welcome screen introducing the project
+
+## Run the starter app
+
+Install a current Node.js LTS release, then run:
+
+```sh
+npm install
+npm start
+```
+
+Use Expo Go or an emulator to open the app. The `npm run android` and
+`npm run ios` scripts can launch an installed simulator or device workflow.
+
+## 20-commit project roadmap
+
+Each numbered item is intended to be added as a separate reviewable change.
+
+1. App setup and project overview
+2. Navigation and screen structure
+3. Home dashboard
+4. Waste categories and sorting guide
+5. Submit a waste pickup request
+6. Pickup scheduling
+7. Request status tracking
+8. Collection history
+9. Recycling center directory
+10. Report a full bin or illegal dumping
+11. Recycling activity points
+12. Rewards screen
+13. Community impact dashboard
+14. Waste-to-energy explainer
+15. User profile
+16. Notifications
+17. Local sample data and storage
+18. Input validation and empty states
+19. Accessibility and visual polish
+20. Final integration and handoff notes
+
+## Project brief
+
+The source project statement describes growing municipal waste, landfill
+pressure, methane emissions, and the need for better community collection and
+recycling. WasteWise focuses on the digital community service and tracking
+parts of that brief. Physical processing such as torrefaction and landfill gas
+capture are represented as educational information unless a real local service
+or partner can be identified.
