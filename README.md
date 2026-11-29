@@ -21,7 +21,7 @@ figures added to the app should be sourced and clearly explained.
 - **Entry point:** `src/app/_layout.tsx` (Expo Router)
 - **App configuration:** `app.json`
 - **Navigation:** Four bottom tabs for Home, Pickup, Recycle, and Profile
-- **First screen:** A lightweight welcome screen introducing the project
+- **First screen:** A home dashboard with collection and recycling shortcuts
 
 ## Screen structure
 
