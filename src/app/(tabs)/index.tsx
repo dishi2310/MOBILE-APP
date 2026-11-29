@@ -109,13 +109,35 @@ export default function HomeScreen() {
           </Pressable>
         </Link>
 
-        <View style={styles.impactCard}>
-          <Text style={styles.impactEyebrow}>COMMUNITY IMPACT</Text>
-          <Text style={styles.impactTitle}>Progress starts with good data.</Text>
-          <Text style={styles.impactDescription}>
-            Local collection and recycling results will appear here when
-            verified community data is available.
-          </Text>
+        <Link href="/impact" asChild>
+          <Pressable style={styles.impactCard} accessibilityRole="button">
+            <Text style={styles.impactEyebrow}>COMMUNITY IMPACT</Text>
+            <Text style={styles.impactTitle}>See how a neighborhood could track progress.</Text>
+            <Text style={styles.impactDescription}>Open the illustrative dashboard and learn what verified data could show.</Text>
+          </Pressable>
+        </Link>
+
+        <View style={styles.extraLinks}>
+          <Link href="/report" asChild>
+            <Pressable style={styles.extraLink} accessibilityRole="button">
+              <Text style={styles.extraIcon}>!</Text>
+              <View style={styles.extraCopy}>
+                <Text style={styles.extraTitle}>Report a local issue</Text>
+                <Text style={styles.extraDescription}>Full bin or dumped waste</Text>
+              </View>
+              <Text style={styles.extraArrow}>›</Text>
+            </Pressable>
+          </Link>
+          <Link href="/energy" asChild>
+            <Pressable style={styles.extraLink} accessibilityRole="button">
+              <Text style={styles.extraIcon}>E</Text>
+              <View style={styles.extraCopy}>
+                <Text style={styles.extraTitle}>Waste to energy</Text>
+                <Text style={styles.extraDescription}>Learn about recovery pathways</Text>
+              </View>
+              <Text style={styles.extraArrow}>›</Text>
+            </Pressable>
+          </Link>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -365,6 +387,36 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     padding: 18,
   },
+  extraLinks: {
+    gap: 9,
+    marginTop: 11,
+  },
+  extraLink: {
+    backgroundColor: colors.white,
+    borderColor: colors.border,
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 13,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 11,
+  },
+  extraIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 12,
+    overflow: 'hidden',
+    textAlign: 'center',
+    textAlignVertical: 'center',
+    backgroundColor: colors.paleGreen,
+    color: colors.green,
+    fontSize: 13,
+    fontWeight: '800',
+  },
+  extraCopy: { flex: 1 },
+  extraTitle: { color: colors.ink, fontSize: 12, fontWeight: '800' },
+  extraDescription: { color: colors.muted, fontSize: 10, marginTop: 3 },
+  extraArrow: { color: colors.green, fontSize: 21 },
   impactEyebrow: {
     color: colors.green,
     fontSize: 10,

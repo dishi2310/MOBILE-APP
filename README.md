@@ -31,8 +31,10 @@ request and sample schedule, then shows a status timeline; the request is not
 sent or saved. Collection history uses clearly labeled sample entries. Recycle
 contains the sorting guide and a Pune e-waste directory. Its facility entries
 come from MPCB's March 2024 list; they are processors, not confirmed public
-drop-off points, so users should contact each facility before visiting. Profile
-remains a placeholder.
+drop-off points, so users should contact each facility before visiting. The
+report, points, rewards, community impact, and profile screens are local demos;
+the report is not submitted and sample figures are not operational data. The
+energy explainer summarizes torrefaction and landfill gas with linked sources.
 
 ## Directory source
 
@@ -73,12 +75,12 @@ Each numbered item is intended to be added as a separate reviewable change.
 7. Request status tracking
 8. Collection history (sample entries)
 9. Recycling center directory (Pune e-waste processors)
-10. Report a full bin or illegal dumping
-11. Recycling activity points
-12. Rewards screen
-13. Community impact dashboard
-14. Waste-to-energy explainer
-15. User profile
+10. Report a full bin or illegal dumping (demo form)
+11. Recycling activity points (sample)
+12. Rewards screen (preview)
+13. Community impact dashboard (illustrative data)
+14. Waste-to-energy explainer (source-linked)
+15. User profile (demo)
 16. Notifications
 17. Local sample data and storage
 18. Input validation and empty states
@@ -93,3 +95,8 @@ recycling. WasteWise focuses on the digital community service and tracking
 parts of that brief. Physical processing such as torrefaction and landfill gas
 capture are represented as educational information unless a real local service
 or partner can be identified.
+
+## Waste-to-energy sources
+
+- [U.S. EPA: Basic information about landfill gas](https://www.epa.gov/lmop/basic-information-about-landfill-gas)
+- [Review: Municipal solid waste torrefaction and feedstock variation](https://onlinelibrary.wiley.com/doi/10.1155/2024/4311062)
