@@ -18,9 +18,16 @@ figures added to the app should be sourced and clearly explained.
 - **App name:** WasteWise
 - **Platforms:** Android and iOS
 - **Technology:** React Native with Expo and TypeScript
-- **Entry point:** `App.tsx`
+- **Entry point:** `src/app/_layout.tsx` (Expo Router)
 - **App configuration:** `app.json`
+- **Navigation:** Four bottom tabs for Home, Pickup, Recycle, and Profile
 - **First screen:** A lightweight welcome screen introducing the project
+
+## Screen structure
+
+Expo Router uses the files in `src/app` as screens. The root stack contains a
+tab group; each tab has its own route file. The Pickup, Recycle, and Profile
+routes are structural placeholders for later project parts.
 
 ## Run the starter app
 
