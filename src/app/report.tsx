@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { saveIssueReport } from '@/lib/wastewiseStorage';
 
 const reportTypes = ['Full community bin', 'Illegal dumping'] as const;
 
@@ -10,9 +11,28 @@ export default function ReportScreen() {
   const [location, setLocation] = useState('');
   const [details, setDetails] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
 
-  function submitDemo() {
-    if (location.trim().length === 0) return;
+  async function submitDemo() {
+    if (location.trim().length === 0) {
+      setError('Add a location to prepare the report.');
+      return;
+    }
+    setSaving(true);
+    const saved = await saveIssueReport({
+      id: `${Date.now()}`,
+      type,
+      location: location.trim(),
+      details: details.trim(),
+      createdAt: new Date().toISOString(),
+    });
+    setSaving(false);
+    if (!saved) {
+      setError('The report could not be saved on this device. Please try again.');
+      return;
+    }
+    setError('');
     setSubmitted(true);
   }
 
@@ -31,7 +51,7 @@ export default function ReportScreen() {
             <Text style={styles.confirmText}>{type} · {location.trim()}</Text>
             {details.trim().length > 0 && <Text style={styles.confirmText}>{details.trim()}</Text>}
             <View style={styles.demoNote}><Text style={styles.demoNoteText}>This report has not been sent to a municipality or collection service.</Text></View>
-            <Pressable onPress={() => { setSubmitted(false); setLocation(''); setDetails(''); }} style={styles.secondaryButton} accessibilityRole="button"><Text style={styles.secondaryText}>Prepare another report</Text></Pressable>
+            <Pressable onPress={() => { setSubmitted(false); setLocation(''); setDetails(''); setError(''); }} style={styles.secondaryButton} accessibilityRole="button"><Text style={styles.secondaryText}>Prepare another report</Text></Pressable>
           </View>
         ) : (
           <View style={styles.formCard}>
@@ -43,11 +63,12 @@ export default function ReportScreen() {
               })}
             </View>
             <Text style={styles.label}>LOCATION</Text>
-            <TextInput value={location} onChangeText={setLocation} placeholder="Area, landmark, or street" placeholderTextColor="#849188" style={styles.input} returnKeyType="next" />
+            <TextInput value={location} onChangeText={(value) => { setLocation(value); setError(''); }} placeholder="Area, landmark, or street" placeholderTextColor="#849188" style={styles.input} returnKeyType="next" accessibilityLabel="Report location" />
             <Text style={styles.label}>DETAILS (OPTIONAL)</Text>
-            <TextInput value={details} onChangeText={setDetails} placeholder="Add a short description" placeholderTextColor="#849188" style={[styles.input, styles.multiline]} multiline textAlignVertical="top" />
-            <Pressable onPress={submitDemo} disabled={location.trim().length === 0} style={[styles.primaryButton, location.trim().length === 0 && styles.disabledButton]} accessibilityRole="button"><Text style={styles.primaryText}>Prepare demo report</Text><Text style={styles.arrow}>→</Text></Pressable>
-            <Text style={styles.helper}>A location is needed to prepare this demo. The report stays on this screen and is not submitted.</Text>
+            <TextInput value={details} onChangeText={setDetails} placeholder="Add a short description" placeholderTextColor="#849188" style={[styles.input, styles.multiline]} multiline textAlignVertical="top" accessibilityLabel="Optional report details" />
+            {!!error && <Text accessibilityRole="alert" style={styles.errorText}>{error}</Text>}
+            <Pressable onPress={submitDemo} disabled={saving} style={[styles.primaryButton, saving && styles.disabledButton]} accessibilityRole="button" accessibilityState={{ busy: saving }}><Text style={styles.primaryText}>{saving ? 'Saving…' : 'Save demo report'}</Text><Text style={styles.arrow}>→</Text></Pressable>
+            <Text style={styles.helper}>The report is saved on this device. It is not sent to a municipality or collection service.</Text>
           </View>
         )}
       </ScrollView>
@@ -62,6 +83,6 @@ const styles = StyleSheet.create({
   formCard: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E3E9E0', borderRadius: 19, padding: 17, marginTop: 20 }, label: { color: '#718176', fontSize: 9, fontWeight: '800', letterSpacing: 0.9, marginTop: 15, marginBottom: 8 },
   typeList: { gap: 8 }, typeOption: { borderColor: '#E3E9E0', borderWidth: 1, borderRadius: 13, paddingHorizontal: 13, paddingVertical: 12 }, typeSelected: { borderColor: '#1F6B4B', backgroundColor: '#E7EFE4' }, typeText: { color: '#53665A', fontSize: 12, fontWeight: '700' }, typeTextSelected: { color: '#1F6B4B' },
   input: { borderWidth: 1, borderColor: '#DCE4DA', borderRadius: 12, backgroundColor: '#FFFFFF', minHeight: 46, paddingHorizontal: 12, color: '#173B2B', fontSize: 13 }, multiline: { minHeight: 92, paddingTop: 12 },
-  primaryButton: { minHeight: 48, backgroundColor: '#1F6B4B', borderRadius: 14, marginTop: 18, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, disabledButton: { backgroundColor: '#A8B6AA' }, primaryText: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' }, arrow: { color: '#FFFFFF', fontSize: 18 }, helper: { color: '#718176', fontSize: 10, lineHeight: 15, marginTop: 10 },
+  primaryButton: { minHeight: 48, backgroundColor: '#1F6B4B', borderRadius: 14, marginTop: 18, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, disabledButton: { backgroundColor: '#A8B6AA' }, primaryText: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' }, arrow: { color: '#FFFFFF', fontSize: 18 }, helper: { color: '#718176', fontSize: 10, lineHeight: 15, marginTop: 10 }, errorText: { color: '#A33C36', fontSize: 11, lineHeight: 16, marginTop: 8 },
   confirmCard: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E3E9E0', borderRadius: 19, padding: 18, marginTop: 20 }, confirmIcon: { color: '#1F6B4B', backgroundColor: '#E7EFE4', width: 42, height: 42, borderRadius: 15, textAlign: 'center', textAlignVertical: 'center', fontSize: 20, fontWeight: '800', overflow: 'hidden' }, confirmTitle: { color: '#173B2B', fontSize: 17, fontWeight: '800', marginTop: 13 }, confirmText: { color: '#53665A', fontSize: 12, lineHeight: 18, marginTop: 7 }, demoNote: { backgroundColor: '#F8F0DF', borderRadius: 12, padding: 12, marginTop: 14 }, demoNoteText: { color: '#6D5A3A', fontSize: 11, lineHeight: 16 }, secondaryButton: { minHeight: 46, alignItems: 'center', justifyContent: 'center', marginTop: 12 }, secondaryText: { color: '#1F6B4B', fontSize: 12, fontWeight: '800' },
 });

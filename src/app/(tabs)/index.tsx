@@ -1,7 +1,9 @@
-import { Link } from 'expo-router';
+import { Link, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { loadCollectionRequests, type SavedCollectionRequest } from '@/lib/wastewiseStorage';
 
 const colors = {
   background: '#F4F7F0',
@@ -14,6 +16,16 @@ const colors = {
 };
 
 export default function HomeScreen() {
+  const [latestRequest, setLatestRequest] = useState<SavedCollectionRequest | null>(null);
+
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    loadCollectionRequests().then((requests) => {
+      if (active) setLatestRequest(requests[0] ?? null);
+    });
+    return () => { active = false; };
+  }, []));
+
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
       <StatusBar style="dark" />
@@ -79,13 +91,15 @@ export default function HomeScreen() {
             <Text style={styles.activityIconText}>↗</Text>
           </View>
           <View style={styles.activityCopy}>
-            <Text style={styles.activityTitle}>No active pickup requests</Text>
+            <Text style={styles.activityTitle}>
+              {latestRequest ? `${latestRequest.wasteLabel} demo request saved` : 'No saved pickup requests'}
+            </Text>
             <Text style={styles.activityDescription}>
-              New collection requests will appear here.
+              {latestRequest ? `${latestRequest.bagCount} ${latestRequest.bagCount === 1 ? 'bag' : 'bags'} · ${latestRequest.pickupDay}` : 'A request you prepare will appear here.'}
             </Text>
           </View>
-          <Link href="/pickup" accessibilityLabel="Open pickup requests">
-            <Text style={styles.textLink}>View</Text>
+          <Link href={latestRequest ? '/history' : '/pickup'} accessibilityLabel={latestRequest ? 'Open collection history' : 'Create a pickup request'}>
+            <Text style={styles.textLink}>{latestRequest ? 'History' : 'Start'}</Text>
           </Link>
         </View>
 

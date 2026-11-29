@@ -13,6 +13,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { saveCollectionRequest } from '@/lib/wastewiseStorage';
 
 type WasteKey = 'wet' | 'dry' | 'sanitary' | 'special';
 type WasteOption = {
@@ -80,6 +81,7 @@ export default function PickupScreen() {
   const [draftRequest, setDraftRequest] = useState<PickupRequestDraft | null>(null);
   const [request, setRequest] = useState<PickupRequest | null>(null);
   const [showTracking, setShowTracking] = useState(false);
+  const [storageMessage, setStorageMessage] = useState('');
 
   function prepareRequest() {
     const selectedOption = wasteOptions.find(
@@ -98,13 +100,20 @@ export default function PickupScreen() {
     });
   }
 
-  function confirmSchedule(selection: PickupScheduleSelection) {
+  async function confirmSchedule(selection: PickupScheduleSelection) {
     if (!draftRequest) return;
-    setRequest({
+    const scheduledRequest = {
       ...draftRequest,
       pickupDay: selection.day.fullDate,
       timeSlot: selection.timeSlot,
+    };
+    setRequest(scheduledRequest);
+    const saved = await saveCollectionRequest({
+      ...scheduledRequest,
+      id: `${Date.now()}`,
+      createdAt: new Date().toISOString(),
     });
+    setStorageMessage(saved ? 'Saved on this device.' : 'Request prepared, but local saving failed.');
     setDraftRequest(null);
   }
 
@@ -116,6 +125,7 @@ export default function PickupScreen() {
     setDraftRequest(null);
     setRequest(null);
     setShowTracking(false);
+    setStorageMessage('');
   }
 
   return (
@@ -184,9 +194,10 @@ export default function PickupScreen() {
             <View style={styles.demoNotice}>
               <Text style={styles.demoNoticeTitle}>Local demo only</Text>
               <Text style={styles.demoNoticeText}>
-                This request is not sent to a collection service or saved yet.
+                This demo request is saved on your device. It is not sent to a collection service.
               </Text>
             </View>
+            {!!storageMessage && <Text style={styles.storageMessage}>{storageMessage}</Text>}
 
             <Pressable
               onPress={() => setShowTracking(true)}
@@ -646,6 +657,12 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 17,
     marginTop: 4,
+  },
+  storageMessage: {
+    color: colors.muted,
+    fontSize: 11,
+    textAlign: 'center',
+    marginTop: 9,
   },
   secondaryButton: {
     minHeight: 50,

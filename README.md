@@ -28,13 +28,15 @@ figures added to the app should be sourced and clearly explained.
 Expo Router uses the files in `src/app` as screens. The root stack contains a
 tab group; each tab has its own route file. Pickup prepares a local demo
 request and sample schedule, then shows a status timeline; the request is not
-sent or saved. Collection history uses clearly labeled sample entries. Recycle
+sent to a collector. Collection history uses local records. Recycle
 contains the sorting guide and a Pune e-waste directory. Its facility entries
 come from MPCB's March 2024 list; they are processors, not confirmed public
 drop-off points, so users should contact each facility before visiting. The
-report, points, rewards, community impact, and profile screens are local demos;
-the report is not submitted and sample figures are not operational data. The
-energy explainer summarizes torrefaction and landfill gas with linked sources.
+reports and pickup requests are saved on-device only. Points, rewards, and
+community impact use illustrative data, not measured activity. Profile and
+notification preferences are stored locally; push delivery is not connected.
+The energy explainer summarizes torrefaction and landfill gas with linked
+sources.
 
 ## Directory source
 
@@ -50,7 +52,7 @@ Management Rules, 2026. Local collection instructions still determine accepted
 materials, colors, and handover routes. See the
 [official Gazette notification](https://egazette.gov.in/WriteReadData/2026/269620.pdf).
 
-## Run the starter app
+## Run the app
 
 Install a current Node.js LTS release, then run:
 
@@ -73,16 +75,16 @@ Each numbered item is intended to be added as a separate reviewable change.
 5. Submit a waste pickup request
 6. Pickup scheduling
 7. Request status tracking
-8. Collection history (sample entries)
+8. Collection history (locally saved demo requests)
 9. Recycling center directory (Pune e-waste processors)
 10. Report a full bin or illegal dumping (demo form)
 11. Recycling activity points (sample)
 12. Rewards screen (preview)
 13. Community impact dashboard (illustrative data)
 14. Waste-to-energy explainer (source-linked)
-15. User profile (demo)
-16. Notifications
-17. Local sample data and storage
+15. User profile (locally saved)
+16. Notification preferences (local only)
+17. Local sample data and device storage
 18. Input validation and empty states
 19. Accessibility and visual polish
 20. Final integration and handoff notes
@@ -100,3 +102,8 @@ or partner can be identified.
 
 - [U.S. EPA: Basic information about landfill gas](https://www.epa.gov/lmop/basic-information-about-landfill-gas)
 - [Review: Municipal solid waste torrefaction and feedstock variation](https://onlinelibrary.wiley.com/doi/10.1155/2024/4311062)
+
+## Project handoff
+
+See [HANDOFF.md](HANDOFF.md) for screen routes, local data behavior, known demo
+limitations, and a manual walkthrough.
