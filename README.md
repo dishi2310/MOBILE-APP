@@ -26,8 +26,15 @@ figures added to the app should be sourced and clearly explained.
 ## Screen structure
 
 Expo Router uses the files in `src/app` as screens. The root stack contains a
-tab group; each tab has its own route file. The Pickup, Recycle, and Profile
-routes are structural placeholders for later project parts.
+tab group; each tab has its own route file. Pickup and Profile remain
+placeholders; Recycle contains the sorting guide.
+
+## Sorting guide source
+
+The guide uses the four household waste streams in India's Solid Waste
+Management Rules, 2026. Local collection instructions still determine accepted
+materials, colors, and handover routes. See the
+[official Gazette notification](https://egazette.gov.in/WriteReadData/2026/269620.pdf).
 
 ## Run the starter app
 
