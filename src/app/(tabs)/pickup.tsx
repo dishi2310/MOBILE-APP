@@ -1,5 +1,9 @@
 import { useState } from 'react';
 import {
+  PickupSchedule,
+  type PickupScheduleSelection,
+} from '@/components/PickupSchedule';
+import {
   Pressable,
   ScrollView,
   StyleSheet,
@@ -21,7 +25,10 @@ type PickupRequest = {
   wasteLabel: string;
   bagCount: number;
   notes: string;
+  pickupDay: string;
+  timeSlot: string;
 };
+type PickupRequestDraft = Pick<PickupRequest, 'wasteLabel' | 'bagCount' | 'notes'>;
 
 const wasteOptions: WasteOption[] = [
   {
@@ -69,6 +76,7 @@ export default function PickupScreen() {
   const [bagCount, setBagCount] = useState(1);
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
+  const [draftRequest, setDraftRequest] = useState<PickupRequestDraft | null>(null);
   const [request, setRequest] = useState<PickupRequest | null>(null);
 
   function prepareRequest() {
@@ -81,11 +89,21 @@ export default function PickupScreen() {
     }
 
     setError('');
-    setRequest({
+    setDraftRequest({
       wasteLabel: selectedOption.label,
       bagCount,
       notes: notes.trim(),
     });
+  }
+
+  function confirmSchedule(selection: PickupScheduleSelection) {
+    if (!draftRequest) return;
+    setRequest({
+      ...draftRequest,
+      pickupDay: selection.day.fullDate,
+      timeSlot: selection.timeSlot,
+    });
+    setDraftRequest(null);
   }
 
   function resetForm() {
@@ -93,6 +111,7 @@ export default function PickupScreen() {
     setBagCount(1);
     setNotes('');
     setError('');
+    setDraftRequest(null);
     setRequest(null);
   }
 
@@ -103,18 +122,19 @@ export default function PickupScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.eyebrow}>PICKUP REQUEST</Text>
+        {!draftRequest && !request && (
+          <Text style={styles.eyebrow}>PICKUP REQUEST</Text>
+        )}
         {request ? (
           <View style={styles.confirmation}>
             <View style={styles.confirmationMark} accessibilityElementsHidden>
               <Text style={styles.confirmationMarkText}>✓</Text>
             </View>
             <Text accessibilityRole="header" style={styles.title}>
-              Demo request prepared
+              Demo schedule prepared
             </Text>
             <Text style={styles.subtitle}>
-              Review the details below. Pickup scheduling will be added in the
-              next step.
+              Review your request details and selected collection window.
             </Text>
 
             <View style={styles.summaryCard}>
@@ -129,6 +149,16 @@ export default function PickupScreen() {
                 <Text style={styles.summaryValue}>
                   {request.bagCount} {request.bagCount === 1 ? 'bag' : 'bags'}
                 </Text>
+              </View>
+              <View style={styles.summaryDivider} />
+              <View style={styles.summaryRow}>
+                <Text style={styles.summaryKey}>Requested day</Text>
+                <Text style={styles.summaryValue}>{request.pickupDay}</Text>
+              </View>
+              <View style={styles.summaryDivider} />
+              <View style={styles.summaryRow}>
+                <Text style={styles.summaryKey}>Time window</Text>
+                <Text style={styles.summaryValue}>{request.timeSlot}</Text>
               </View>
               {request.notes.length > 0 && (
                 <>
@@ -154,14 +184,21 @@ export default function PickupScreen() {
               <Text style={styles.secondaryButtonText}>Create another request</Text>
             </Pressable>
           </View>
+        ) : draftRequest ? (
+          <PickupSchedule
+            wasteLabel={draftRequest.wasteLabel}
+            bagCount={draftRequest.bagCount}
+            onBack={() => setDraftRequest(null)}
+            onConfirm={confirmSchedule}
+          />
         ) : (
           <>
             <Text accessibilityRole="header" style={styles.title}>
               What would you like collected?
             </Text>
             <Text style={styles.subtitle}>
-              Choose one waste stream and estimate the number of bags. Pickup
-              scheduling comes next.
+              Choose one waste stream and estimate the number of bags, then
+              select a sample pickup window.
             </Text>
 
             <Text accessibilityRole="header" style={styles.sectionTitle}>
@@ -285,7 +322,7 @@ export default function PickupScreen() {
               style={styles.primaryButton}
               accessibilityRole="button"
             >
-              <Text style={styles.primaryButtonText}>Prepare demo request</Text>
+              <Text style={styles.primaryButtonText}>Choose a pickup time</Text>
               <Text style={styles.primaryButtonArrow} accessibilityElementsHidden>
                 →
               </Text>
