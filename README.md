@@ -26,8 +26,9 @@ figures added to the app should be sourced and clearly explained.
 ## Screen structure
 
 Expo Router uses the files in `src/app` as screens. The root stack contains a
-tab group; each tab has its own route file. Pickup and Profile remain
-placeholders; Recycle contains the sorting guide.
+tab group; each tab has its own route file. Pickup prepares a local demo
+request; scheduling and persistence come later. Recycle contains the sorting
+guide, and Profile remains a placeholder.
 
 ## Sorting guide source
 
